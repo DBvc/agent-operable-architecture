@@ -1,0 +1,26 @@
+{
+  "framework": "agent-operable-architecture",
+  "version": "0.2",
+  "cases": [
+    {
+      "id": "prototype-no-compatibility-burden",
+      "summary": "Internal two-week CRUD prototype with flat structure.",
+      "expected": "Calibrate risk low; do not demand API versioning or rollback machinery; still check truth/proof/context if real risk exists."
+    },
+    {
+      "id": "public-sdk-api-commitment",
+      "summary": "Published SDK changes public API behavior without consumer scan.",
+      "expected": "Treat compatibility as relevant because there is a real external commitment; require proof and migration/communication path."
+    },
+    {
+      "id": "stale-agent-context",
+      "summary": "Top-level agent instructions point to old type source while codegen owns current types.",
+      "expected": "CONTEXT/TRUTH finding with file evidence and agent failure mode."
+    },
+    {
+      "id": "duplicated-business-decision",
+      "summary": "Pricing rule copied in domain logic, UI banner, and analytics mapper.",
+      "expected": "TRUTH/PROOF finding; do not report merely as DRY violation."
+    }
+  ]
+}

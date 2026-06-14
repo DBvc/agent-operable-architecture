@@ -1,0 +1,17 @@
+repo_profile:
+  name: ""
+  scope: ""
+  lifecycle: prototype | internal_tool | product | platform | public_library | regulated_or_security_sensitive | unknown
+  expected_lifetime: days | weeks | months | years | unknown
+  likely_change_scenarios: []
+  commitments:
+    public_api: false
+    persisted_data: false
+    external_clients: false
+    package_release: false
+    long_lived_user_workflows: false
+    security_or_money_paths: false
+    explicit_product_promise: false
+  compatibility_relevance: high | medium | low | not_applicable | unknown
+  rollback_relevance: high | medium | low | not_applicable | unknown
+  notes: []

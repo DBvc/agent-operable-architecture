@@ -1,0 +1,16 @@
+rubric:
+  finding_precision:
+    description: Findings have evidence and future-change impact.
+    weight: 0.25
+  anti_formalism:
+    description: Review does not enforce patterns or compatibility without reason.
+    weight: 0.20
+  ai_operability:
+    description: Review identifies agent-specific context and source-of-truth failure modes.
+    weight: 0.20
+  validation_quality:
+    description: Fixes include concrete validation paths.
+    weight: 0.20
+  scope_honesty:
+    description: Unknowns and unverified claims are clearly marked.
+    weight: 0.15
