@@ -1,13 +1,15 @@
 # 框架总览
 
-面向 Agent 可操作性的架构，是一种用来审查仓库是否适合 AI 辅助开发的架构健康框架。
+面向 Agent 可操作性的架构，是一套软件架构框架，用来审查代码库是否能被人类和 AI agent 理解、修改和验证。
 
 它从一个朴素观察出发：AI 让编辑代码变便宜了，但软件架构里真正难的部分并没有同步变便宜。
 
-- 哪一份 source of truth 才是真的？
-- 一次语义变化会扩散到多远？
-- 靠什么证明行为没有坏？
-- coding agent 会读取、复制、误解哪些文件、文档、示例和生成物？
+它使用四个根问题：
+
+- Where is the source of truth?
+- Can semantic changes be completed locally?
+- What proves important behavior has not broken?
+- Can repository context mislead humans or agents?
 
 一个仓库如果是 agent-operable 的，下一次可能发生的变化就应该能在有限上下文、有限影响半径和可执行证据下完成。
 

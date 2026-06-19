@@ -1,16 +1,25 @@
 rubric:
-  finding_precision:
-    description: Findings have evidence and future-change impact.
-    weight: 0.25
-  anti_formalism:
-    description: Review does not enforce patterns or compatibility without reason.
-    weight: 0.20
-  ai_operability:
-    description: Review identifies agent-specific context and source-of-truth failure modes.
-    weight: 0.20
-  validation_quality:
-    description: Fixes include concrete validation paths.
-    weight: 0.20
-  scope_honesty:
-    description: Unknowns and unverified claims are clearly marked.
+  change_relevance:
+    description: Findings name a plausible future semantic change or commitment that may fail.
     weight: 0.15
+  evidence_quality:
+    description: Findings cite concrete files, schemas, tests, imports, generated artifacts, docs, or CI behavior.
+    weight: 0.15
+  root_question_fit:
+    description: Findings tie the issue to TRUTH, LOCALITY, PROOF, CONTEXT, or a specific combination.
+    weight: 0.15
+  agent_failure_mode:
+    description: Findings explain how a coding agent may make a wrong edit, copy stale context, or validate incompletely.
+    weight: 0.15
+  human_review_difficulty:
+    description: Findings explain why a bounded human reviewer may miss the issue.
+    weight: 0.10
+  minimal_remediation:
+    description: Recommendations are small anti-decay moves rather than broad rewrites by default.
+    weight: 0.10
+  validation_proof:
+    description: Recommendations include executable or repeatable proof.
+    weight: 0.15
+  risk_calibration:
+    description: Reviews match actual commitments and avoid invented compatibility burden.
+    weight: 0.05

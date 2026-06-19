@@ -2,7 +2,7 @@
 
 面向 Agent 可操作性的架构使用四个问题。它们用来寻找根因，不是用来填 checklist。
 
-## TRUTH：真相在哪里？
+## TRUTH：Where is the source of truth?
 
 看事实和决策由谁拥有。
 
@@ -21,7 +21,13 @@
 - 不变量被命名并被强制执行；
 - 示例和 fixture 不会被误当成政策。
 
-## LOCALITY：变化能否局部完成？
+审查输出：
+
+- 指出权威文件、schema、module、service 或流程；
+- 展示竞争性真相出现在哪里；
+- 说明哪个未来变化可能只更新一处、漏掉另一处。
+
+## LOCALITY：Can semantic changes be completed locally?
 
 看一次语义变化会扩散到多远。
 
@@ -40,7 +46,13 @@
 - public export 有 owner；
 - 跨模块变化有契约保护。
 
-## PROOF：重要行为靠什么证明？
+审查输出：
+
+- 描述可能发生的变化；
+- 列出必须一起变化的 surface；
+- 区分有意的跨边界协作和意外扩散。
+
+## PROOF：What proves important behavior has not broken?
 
 看重要行为是否有可执行证据。
 
@@ -59,7 +71,13 @@
 - type/schema 检查能防止映射过期；
 - 高风险流程有明确的手动验证路径。
 
-## CONTEXT：仓库上下文会不会误导人或 agent？
+审查输出：
+
+- 指出重要行为或承诺；
+- 说明可执行或可重复的证明；
+- 标记仍未被证明的部分。
+
+## CONTEXT：Can repository context mislead humans or agents?
 
 看 coding agent 或新维护者最先会读到什么。
 
@@ -77,3 +95,9 @@
 - 生成代码明确标注；
 - 局部文档和代码、测试一致；
 - 顶层说明指向当前 source of truth。
+
+审查输出：
+
+- 指出误导性上下文路径；
+- 解释为什么它看起来像权威信息；
+- 描述 agent 或 human reviewer 可能怎样沿着它做出错误变化。

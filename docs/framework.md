@@ -1,13 +1,15 @@
 # Framework
 
-Agent-Operable Architecture is a way to review whether a repository can be safely changed by AI-assisted development.
+Agent-Operable Architecture is a software architecture framework for codebases that humans and AI agents can understand, change, and verify.
 
 It starts from a plain observation: AI makes edits cheaper, but the hard parts of software architecture remain stubbornly human and systemic.
 
-- Which source of truth is correct?
-- How far does one semantic change spread?
-- What proves the behavior still holds?
-- Which files, docs, examples, and generated artifacts will a coding agent read or copy?
+It uses four root questions:
+
+- Where is the source of truth?
+- Can semantic changes be completed locally?
+- What proves important behavior has not broken?
+- Can repository context mislead humans or agents?
 
 A repository is agent-operable when the next likely change can be made with bounded context, bounded blast radius, and executable proof.
 

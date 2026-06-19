@@ -32,6 +32,8 @@ A review is weak if it:
 4. A repo where `CLAUDE.md` points to a stale source of truth.
 5. A large shared module that is healthy because it has clear ownership and contract tests.
 6. A small module that is unhealthy because one business rule is copied into three surfaces.
+7. A generated client that looks handwritten and receives direct edits.
+8. A data migration that has forward proof but no rollback or restore proof despite real data commitments.
 
 ## Metrics
 

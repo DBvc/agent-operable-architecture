@@ -1,83 +1,96 @@
 # Agent-Operable Architecture
 
-A practical framework for architecture health in AI coding repositories.
+A software architecture framework for codebases that humans and AI agents can understand, change, and verify.
 
-AI coding makes code editing cheaper. It does not make truth, review, validation, or context cheap. A repository that is easy for an agent to edit can still be hard for a human to trust.
+AI coding makes edits cheaper. It does not make truth, review, validation, or repository context cheap. A codebase can be easy for an agent to modify and still be hard for a human to trust.
 
-Agent-Operable Architecture asks a smaller question than “is this codebase beautiful?”:
+Agent-Operable Architecture asks whether the next likely semantic change can be made with bounded context, clear ownership, limited blast radius, and explicit proof that important behavior still holds.
 
-> Can a fallible coding agent and a bounded human reviewer make the next likely change safely, with small enough context and explicit proof?
+This is a working engineering framework, not a standard, benchmark, maturity model, or architecture style. It is meant for architecture health reviews, repository decay diagnosis, and AI-coding readiness work.
 
-This repository is a working engineering framework, not a standard. It is meant to help architecture reviews, repository health checks, and AI-coding readiness audits stay grounded in evidence instead of pattern worship.
+Chinese version: [README.zh-CN.md](README.zh-CN.md).
 
-## The frame
+## Core Model
 
 Start with two calibrations:
 
-1. **Likely change scenarios**: what changes must this repo absorb?
-2. **Risk profile**: what commitments does this repo actually have?
+1. **Likely change scenarios**: what changes must this repository absorb?
+2. **Risk profile**: what real commitments does the repository have?
 
-Then review four questions:
+Then ask four questions:
 
-1. **TRUTH**: where is the truth?
-2. **LOCALITY**: can likely changes stay local?
-3. **PROOF**: what proves important behavior?
-4. **CONTEXT**: will the repo context mislead humans or agents?
+1. **Where is the source of truth?**
+2. **Can semantic changes be completed locally?**
+3. **What proves important behavior has not broken?**
+4. **Can repository context mislead humans or agents?**
 
-Compatibility, migration, rollout, rollback, and versioning are not universal architecture duties. They matter when the repository has real commitments: public APIs, persisted data, external clients, package releases, long-lived workflows, security or money paths, or explicit product promises.
+Patterns, layering, duplication, generated code, compatibility, rollout, and rollback are evidence only when they connect to a real change path and risk profile.
 
-## Repository map
+## Practical Review Rubric
 
-```text
-docs/
-  framework.md              Overview and framing
-  framework.zh-CN.md
-  change-scenarios.md       How to reason from likely changes
-  change-scenarios.zh-CN.md
-  risk-profile.md           How to calibrate rigor by real commitments
-  risk-profile.zh-CN.md
-  core-questions.md         TRUTH / LOCALITY / PROOF / CONTEXT
-  core-questions.zh-CN.md
-  review-protocol.md        Evidence-first review protocol
-  review-protocol.zh-CN.md
-  evaluation.md             How to evaluate the framework and skills built on it
-  evaluation.zh-CN.md
-  glossary.md               Terms
-  glossary.zh-CN.md
+Use this rubric to keep architecture findings grounded:
 
-templates/
-  repo-profile.yaml
-  change-scenario.md
-  architecture-finding.md
-  review-report.md
+| Criterion | Review question |
+| --- | --- |
+| Change relevance | Which likely future change may fail? |
+| Evidence quality | Which files, schemas, tests, imports, generated artifacts, or docs prove the claim? |
+| Root question | Is the issue about truth, locality, proof, context, or a specific combination? |
+| Agent failure mode | How might an AI agent make the wrong edit or copy the wrong pattern? |
+| Human review difficulty | Why would a bounded human reviewer miss the problem? |
+| Minimal remediation | What is the smallest change that reduces future failure risk? |
+| Validation proof | What executable or repeatable check shows the remediation worked? |
+| Risk calibration | Does the recommendation match the repository's actual commitments? |
 
-scripts/
-  collect_repo_signals.py   Optional read-only repo signal collector
+A good finding is not "this violates Clean Architecture" or "this file is too large." A good finding says what future change may fail, why the repository makes that failure likely, and what proof would reduce the risk.
 
-evals/
-  cases.json
-  rubric.yaml
-```
+## Examples
 
-## Use it for
+See [docs/examples.md](docs/examples.md) for worked examples:
+
+- duplicate business decision across domain, API, and UI;
+- stale README reviving an old source of truth;
+- generated code treated as a handwritten pattern;
+- migration without rollback proof.
+
+## Repository Map
+
+- [docs/framework.md](docs/framework.md): overview and review order
+- [docs/change-scenarios.md](docs/change-scenarios.md): how to reason from likely changes
+- [docs/risk-profile.md](docs/risk-profile.md): how to calibrate rigor by commitments
+- [docs/core-questions.md](docs/core-questions.md): the four-question model
+- [docs/review-protocol.md](docs/review-protocol.md): read-only review protocol and rubric
+- [docs/examples.md](docs/examples.md): concrete architecture findings
+- [docs/evaluation.md](docs/evaluation.md): how to evaluate framework use
+- [docs/glossary.md](docs/glossary.md): terms
+- [templates/architecture-finding.md](templates/architecture-finding.md): finding template
+- [templates/review-report.md](templates/review-report.md): review report template
+- [templates/repo-profile.yaml](templates/repo-profile.yaml): repository profile template
+- [evals/rubric.yaml](evals/rubric.yaml): lightweight evaluation rubric
+
+## Use It For
 
 - architecture health review;
-- repo decay diagnosis;
-- AI coding readiness audit;
 - source-of-truth and ownership cleanup;
 - validation topology review;
-- context hygiene review for agent workflows.
+- context hygiene review for agent workflows;
+- AI-coding readiness audit.
 
-## Do not use it for
+## Do Not Use It For
 
-- enforcing a favorite architecture pattern;
+- enforcing a preferred architecture pattern;
 - requiring compatibility where no commitment exists;
 - turning every smell into a refactor;
 - replacing concrete PR review;
 - making claims without file-level evidence.
 
+## Related Work
+
+- [Agent Skill Control Theory](https://github.com/DBvc/agent-skill-control-theory): a framework for designing, evaluating, and evolving LLM agent skills.
+- [DBX Skills](https://github.com/DBvc/skills): applied Claude/Codex skills for planning, review, architecture health, and engineering workflows.
+- [db.oneir.xyz](https://db.oneir.xyz): notes on AI coding, architecture, programming foundations, and software judgment.
+
 ## Status
 
 Version: `0.2`
 
-This framework is intentionally small. Its value should be judged by whether it improves real architecture reviews: fewer decorative findings, clearer root causes, better validation, and fewer AI-generated changes that drift away from the intended model.
+The framework is intentionally small. Its value should be judged by whether it improves real architecture reviews: fewer decorative findings, clearer root causes, better validation, and fewer AI-generated changes that drift away from the intended model.

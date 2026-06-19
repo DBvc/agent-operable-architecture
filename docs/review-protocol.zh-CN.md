@@ -28,24 +28,41 @@ scope:
 
 ## 5. 询问四个问题
 
-- TRUTH
-- LOCALITY
-- PROOF
-- CONTEXT
+- **TRUTH**：Where is the source of truth?
+- **LOCALITY**：Can semantic changes be completed locally?
+- **PROOF**：What proves important behavior has not broken?
+- **CONTEXT**：Can repository context mislead humans or agents?
 
-## 6. 过滤 finding
+## 6. 使用审查 rubric
+
+写 finding 之前先检查：
+
+| 维度 | 通过条件 |
+| --- | --- |
+| Change relevance | finding 指出了可能失败的未来变化。 |
+| Evidence quality | finding 引用了具体文件、schema、测试、import、生成产物、文档或 CI 行为。 |
+| Root question | finding 绑定到 TRUTH、LOCALITY、PROOF、CONTEXT，或它们的具体组合。 |
+| Agent failure mode | finding 说明 coding agent 可能怎样改错、复制过期模式或相信错误上下文。 |
+| Human review difficulty | finding 说明时间有限的人类 reviewer 为什么可能漏掉。 |
+| Minimal remediation | 建议是足够小的防腐动作，而不是默认大重写。 |
+| Validation proof | 建议包含可执行或可重复的验证。 |
+| Risk calibration | 建议匹配真实承诺，不发明兼容性负担。 |
+
+## 7. 过滤 finding
 
 一个 finding 需要：
 
-- 具体证据；
-- 未来变化失败路径；
-- AI coding failure mode；
-- human review impact；
-- 有界修复方向；
-- 验证路径；
-- 置信度。
+- evidence；
+- future change that may fail；
+- how an agent may go wrong；
+- why human review is hard；
+- minimal remediation；
+- validation proof；
+- risk profile。
 
-## 7. 输出路线图
+不要单独报告 proxy smell。大文件、重复、依赖方向、目录形态、缺少某种模式，只有在连接到未来失败路径和 proof gap 时才是 architecture finding。
+
+## 8. 输出路线图
 
 使用三个桶：
 

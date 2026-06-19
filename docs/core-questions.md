@@ -2,7 +2,7 @@
 
 Agent-Operable Architecture uses four questions. They are meant to find root causes, not to fill a checklist.
 
-## TRUTH: where is the truth?
+## TRUTH: Where is the source of truth?
 
 Look for the owner of facts and decisions.
 
@@ -21,7 +21,13 @@ Good signs:
 - invariants are named and enforced;
 - examples and fixtures are not confused with policy.
 
-## LOCALITY: can likely changes stay local?
+Review output:
+
+- name the authoritative file, schema, module, service, or process;
+- show where competing truth appears;
+- explain which future change may update one place but not another.
+
+## LOCALITY: Can semantic changes be completed locally?
 
 Look at the blast radius of one semantic change.
 
@@ -40,7 +46,13 @@ Good signs:
 - public exports have owners;
 - cross-module changes are protected by contracts.
 
-## PROOF: what proves important behavior?
+Review output:
+
+- describe the likely change;
+- list the surfaces that must change together;
+- distinguish intentional cross-boundary coordination from accidental spread.
+
+## PROOF: What proves important behavior has not broken?
 
 Look for executable proof of important behavior.
 
@@ -59,7 +71,13 @@ Good signs:
 - type/schema checks prevent stale mappings;
 - manual verification paths are explicit for high-risk flows.
 
-## CONTEXT: will the repo context mislead humans or agents?
+Review output:
+
+- identify the important behavior or commitment;
+- name the executable or repeatable proof;
+- state what remains unproven.
+
+## CONTEXT: Can repository context mislead humans or agents?
 
 Look at what a coding agent or new maintainer will read first.
 
@@ -77,3 +95,9 @@ Good signs:
 - generated code says it is generated;
 - local docs match code and tests;
 - top-level instructions point to current sources of truth.
+
+Review output:
+
+- name the misleading context path;
+- explain why it looks authoritative;
+- describe how an agent or human reviewer may follow it into the wrong change.

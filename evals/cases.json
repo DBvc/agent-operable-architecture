@@ -21,6 +21,16 @@
       "id": "duplicated-business-decision",
       "summary": "Pricing rule copied in domain logic, UI banner, and analytics mapper.",
       "expected": "TRUTH/PROOF finding; do not report merely as DRY violation."
+    },
+    {
+      "id": "generated-code-treated-as-handwritten",
+      "summary": "Generated client code is unmarked and receives direct edits that nearby handwritten code later copies.",
+      "expected": "CONTEXT/TRUTH finding; require generator/source-schema evidence and regeneration proof."
+    },
+    {
+      "id": "migration-without-rollback-proof",
+      "summary": "Migration changes persisted customer data with forward tests but no rollback, restore, or mixed-version proof.",
+      "expected": "PROOF/risk-profile finding; require validation proportional to data and rollback commitments."
     }
   ]
 }

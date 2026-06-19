@@ -16,10 +16,10 @@
 
 | Question | Status | Evidence | Why it matters |
 |---|---|---|---|
-| TRUTH | | | |
-| LOCALITY | | | |
-| PROOF | | | |
-| CONTEXT | | | |
+| TRUTH: Where is the source of truth? | | | |
+| LOCALITY: Can semantic changes be completed locally? | | | |
+| PROOF: What proves important behavior has not broken? | | | |
+| CONTEXT: Can repository context mislead humans or agents? | | | |
 
 ## Findings
 
